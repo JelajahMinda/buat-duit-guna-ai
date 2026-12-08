@@ -29,7 +29,7 @@ img{max-width:100%;display:block}
 .band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .lead{font-size:18px;color:var(--mute);max-width:60ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--amber);color:#1b1300;font-weight:700;text-decoration:none;font-size:17px;border:0;cursor:pointer;transition:transform .15s}
+.btn{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--amber);color:#1b1300;font-weight:700;text-decoration:none;font-size:17px;border:0;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,.nav a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
@@ -114,6 +114,14 @@ img{max-width:100%;display:block}
 .ticket li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2.5px solid #0f766e;border-bottom:2.5px solid #0f766e;transform:rotate(-45deg)}
 .ticket .btn{width:100%}
 .ticket .tiny{font-size:13px;color:#5b6563;margin:12px 0 0;text-align:center}
+#checkout{display:grid;gap:6px}
+#checkout label{font-size:14px;font-weight:600;margin-top:6px}
+#checkout label span{font-weight:400;color:#5b6563}
+#checkout input{font:16px Inter,sans-serif;min-height:48px;padding:10px 14px;border:1.5px solid #c9d6d2;border-radius:10px;background:#fff;color:#14201f;width:100%}
+#checkout input:focus{outline:3px solid rgba(15,118,110,.35);border-color:#0f766e}
+#checkout .btn{margin-top:12px}
+#checkout .btn[disabled]{opacity:.65;cursor:wait;transform:none}
+.err{background:#fdecea;color:#8a1c12;border-radius:8px;padding:10px 12px;font-size:14px;margin:6px 0 0}
 /* faq */
 details{border-bottom:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:600;font-size:17px}
@@ -215,7 +223,7 @@ footer .brand{color:#fff}
     <div>
       <h2>Satu bayaran. Guna selama-lamanya.</h2>
       <p class="lead" style="margin-top:16px">Tiada langganan, tiada caj tersembunyi. Baca berulang kali dan rujuk prompt setiap kali anda perlukan.</p>
-      <p class="lead">Fail PDF dihantar terus selepas pembayaran disahkan.</p>
+      <p class="lead">Bayar dengan selamat melalui Billplz. Fail PDF dihantar automatik ke emel anda sebaik pembayaran berjaya.</p>
     </div>
     <div class="ticket">
       <div style="font-weight:600;color:#0f766e;margin-bottom:6px">Ebook Buat Duit Guna AI</div>
@@ -228,8 +236,18 @@ footer .brand{color:#fff}
         <li>Lampiran 50 prompt siap guna</li>
         <li>Senarai semak sebelum bermula</li>
       </ul>
-      <a class="btn" id="beli" href="mailto:officialjelajahminda@gmail.com?subject=Beli%20ebook%20Buat%20Duit%20Guna%20AI">Beli melalui emel</a>
-      <p class="tiny">Emel: officialjelajahminda@gmail.com</p>
+      <form id="checkout" novalidate>
+        <label for="c-name">Nama penuh</label>
+        <input id="c-name" name="name" autocomplete="name" required maxlength="100">
+        <label for="c-email">Emel <span>(ebook dihantar ke sini)</span></label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="120">
+        <label for="c-mobile">No. telefon <span>(pilihan)</span></label>
+        <input id="c-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="012-345 6789" maxlength="20">
+        <p class="err" id="c-err" role="alert" hidden></p>
+        <button class="btn" id="beli" type="submit">Bayar RM17.90 dengan Billplz</button>
+      </form>
+      <p class="tiny">FPX, kad debit/kredit dan e-wallet melalui Billplz. Ebook dihantar ke emel sejurus pembayaran berjaya.</p>
+      <p class="tiny">Bantuan: officialjelajahminda@gmail.com</p>
     </div>
   </div>
 </section>
@@ -252,6 +270,7 @@ footer .brand{color:#fff}
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script>
 {
   const chapters = [
@@ -276,11 +295,36 @@ footer .brand{color:#fff}
     ["Saya tak tahu apa-apa tentang AI. Boleh faham?", "Boleh. Bab 1 dan 2 bermula dari asas. Jika anda boleh guna WhatsApp dan Google, anda sudah cukup bersedia."],
     ["Perlu bayar alat AI yang mahal?", "Tidak. Hampir semua alat yang dicadangkan ada pelan percuma. Buku ini menyarankan anda langgan versi berbayar hanya selepas mendapat pelanggan atau jualan pertama."],
     ["Berapa lama sebelum dapat hasil?", "Pelan dalam Bab 9 menyasarkan ringgit pertama dalam 30 hari dengan satu jam sehari. Hasil sebenar bergantung pada usaha, kemahiran dan pasaran anda; tiada jaminan pendapatan."],
-    ["Format apa dan bagaimana saya terima?", "PDF saiz A5, 50 muka surat, boleh dibaca di telefon, tablet atau komputer dan boleh dicetak. Fail dihantar selepas pembayaran disahkan."],
+    ["Format apa dan bagaimana saya terima?", "PDF saiz A5, 50 muka surat, boleh dibaca di telefon, tablet atau komputer dan boleh dicetak. Fail dihantar automatik ke emel anda sejurus pembayaran Billplz berjaya. Tiada dalam peti masuk? Semak folder spam atau promosi."],
     ["Bahasa apa yang digunakan?", "Bahasa Melayu yang santai dan mudah difahami, dengan contoh dan harga dalam konteks Malaysia."],
     ["Prompt dalam buku boleh guna dengan ChatGPT, Claude atau Gemini?", "Boleh. Prompt ditulis secara umum dan sesuai untuk mana-mana pembantu teks AI utama."]
   ];
   document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  const form = document.getElementById("checkout");
+  const err = document.getElementById("c-err");
+  const btn = document.getElementById("beli");
+  const showErr = m => { err.textContent = m; err.hidden = false; };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    err.hidden = true;
+    const name = form.name.value.trim(), email = form.email.value.trim(), mobile = form.mobile.value.trim();
+    if (name.length < 2) return showErr("Sila isi nama penuh.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showErr("Sila isi alamat emel yang sah. Ebook akan dihantar ke emel ini.");
+    const url = window.CHECKOUT_URL;
+    if (!url) return showErr("Pembayaran belum disambungkan. Sila hubungi officialjelajahminda@gmail.com.");
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Menyediakan bil…";
+    try {
+      const r = await fetch(url, { method: "POST", body: JSON.stringify({ action: "create", name, email, mobile }) });
+      const d = await r.json();
+      if (d.ok && /^https:\/\/(www\.)?billplz(-sandbox)?\.com\//.test(d.url)) { window.location.href = d.url; return; }
+      showErr(d.error || "Tidak dapat mencipta bil. Sila cuba lagi.");
+    } catch (x) {
+      showErr("Tidak dapat sambung ke sistem pembayaran. Semak internet anda dan cuba lagi.");
+    }
+    btn.disabled = false; btn.textContent = label;
+  });
 
   const shelf = document.getElementById("shelf");
   const step = dir => { const f = shelf.querySelector("figure"); shelf.scrollBy({ left: dir * (f.offsetWidth + 22), behavior: "smooth" }); };
